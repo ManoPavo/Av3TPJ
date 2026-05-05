@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://nctcrib4acw2"]
+
+[ext_resource type="PackedScene" uid="uid://bu4wayhce05lj" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://dnfvpsjj7mfvy" path="res://scripts/target.gd" id="2_target"]
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="BoxMesh" id="Mesh_target"]
+
+[sub_resource type="BoxShape3D" id="Shape_target"]
+
+[node name="World" type="Node3D" unique_id=1856864797]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1680145107]
+transform = Transform3D(-0.86455667, -0.4613341, 0.19928052, 0.2304484, -0.011560708, 0.97301596, -0.4465814, 0.88715124, 0.11630851, 0, 10, 0)
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1322159946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=406842259]
+mesh = SubResource("Mesh_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=311378334]
+shape = SubResource("Shape_ground")
+
+[node name="Player" parent="." unique_id=2046770803 instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Target1" type="StaticBody3D" parent="." unique_id=495005377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5)
+script = ExtResource("2_target")
+
+[node name="bloco" type="MeshInstance3D" parent="Target1" unique_id=1979549080]
+mesh = SubResource("Mesh_target")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target1" unique_id=1743057186]
+shape = SubResource("Shape_target")
+
+[node name="Target2" type="StaticBody3D" parent="." unique_id=331795223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -8)
+script = ExtResource("2_target")
+
+[node name="bloco" type="MeshInstance3D" parent="Target2" unique_id=817394277]
+mesh = SubResource("Mesh_target")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target2" unique_id=515998001]
+shape = SubResource("Shape_target")

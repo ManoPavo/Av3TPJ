@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://blagop4bepmo6"
+path="res://.godot/imported/scifi_gun.obj-2bbb60400d8ddf56b08c05e61add8d8e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/scifi_gun.obj-2bbb60400d8ddf56b08c05e61add8d8e.mesh"]
+
+source_file="res://92-sci_fi_gun_obj/scifi_gun.obj"
+dest_files=["res://.godot/imported/scifi_gun.obj-2bbb60400d8ddf56b08c05e61add8d8e.mesh", "res://.godot/imported/scifi_gun.obj-2bbb60400d8ddf56b08c05e61add8d8e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bu4wayhce05lj"]
+
+[ext_resource type="Script" uid="uid://b7m7lcmeurljs" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="ArrayMesh" uid="uid://blagop4bepmo6" path="res://92-sci_fi_gun_obj/scifi_gun.obj" id="2_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=1598469139]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=323422964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_p")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=846869779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_p")
+
+[node name="camera" type="Camera3D" parent="." unique_id=1562186803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="camera" unique_id=667632652]
+target_position = Vector3(0, 0, -50)
+
+[node name="gun" type="MeshInstance3D" parent="camera" unique_id=408388611]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.3, -0.5, -0.2)
+mesh = ExtResource("2_g2els")
